@@ -18,7 +18,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     else addEventListener('load', r, { once: true });
     setTimeout(r, 4500); // never hold the page hostage on a slow font/network
   });
-  Promise.all([minTime, pageReady]).then(() => root.classList.add('loaded'));
+  Promise.all([minTime, pageReady]).then(() => { root.classList.add('loaded'); dispatchEvent(new Event('gtc-loaded')); });
   // Back/forward cache restores skip the load event — show the page immediately
   addEventListener('pageshow', e => { if (e.persisted) root.classList.add('loaded'); });
 })();
@@ -172,10 +172,25 @@ document.querySelectorAll('.stepper button').forEach(b => b.addEventListener('cl
 }));
 seats.addEventListener('blur', () => { seats.value = Math.min(50, Math.max(1, parseInt(seats.value, 10) || 1)); });
 
+// Phone: Tajikistan by default — prefill +992 and group digits as +992 XX XXX XX XX
+const phone = form.elements.phone;
+const fmtTj = v => {
+  const d = v.replace(/\D/g, '');
+  if (!d.startsWith('992')) return v; // another country code: leave as typed
+  const r = d.slice(3, 12);
+  return ['+992', r.slice(0, 2), r.slice(2, 5), r.slice(5, 7), r.slice(7, 9)].filter(Boolean).join(' ');
+};
+phone.addEventListener('focus', () => { if (!phone.value) phone.value = '+992 '; });
+phone.addEventListener('blur', () => { if (phone.value.replace(/\D/g, '') === '992') phone.value = ''; });
+phone.addEventListener('input', e => {
+  if (e.inputType && e.inputType.startsWith('delete')) return;
+  phone.value = fmtTj(phone.value);
+});
+
 const rules = {
   name: v => v.trim().length >= 2 ? '' : 'Укажите фамилию и имя.',
-  email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Введите почту в формате name@company.kz.',
-  phone: v => v.replace(/\D/g, '').length >= 10 ? '' : 'Введите номер с кодом страны, например +7 777 000 00 00.',
+  email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Введите почту в формате name@company.tj.',
+  phone: v => { const d = v.replace(/\D/g, ''); return (d.startsWith('992') ? d.length === 12 : d.length >= 10) ? '' : 'Введите номер полностью, например +992 90 123 45 67.'; },
   consent: (_, el) => el.checked ? '' : 'Отметьте согласие, чтобы мы могли связаться с вами.',
 };
 
@@ -251,3 +266,12 @@ document.getElementById('againBtn').addEventListener('click', () => {
   form.hidden = false;
   form.elements.name.focus();
 });
+
+/* ---------- Phone bottom bar: visible whenever the form is off screen ---------- */
+const mbar = document.getElementById('mbar');
+let formOnScreen = true;
+const syncBar = () => mbar.classList.toggle('show', !formOnScreen && root.classList.contains('loaded'));
+new IntersectionObserver(([e]) => { formOnScreen = e.isIntersecting; syncBar(); })
+  .observe(document.getElementById('register'));
+addEventListener('gtc-loaded', syncBar);
+addEventListener('pageshow', syncBar);
