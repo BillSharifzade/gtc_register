@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Введение в информационную безопасность — запись на курс | Green Train Center</title>
+<meta name="description" content="Курс «Введение в информационную безопасность»: 5 дней, 40 академических часов. Запись на обучение в Green Train Center.">
+<meta name="theme-color" content="#21a80c">
+<link rel="icon" href="assets/favicon.png">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Symbol: GTC mark, traced from the official logo -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="gtc-mark" viewBox="0 0 700 800" fill="none" stroke="currentColor" stroke-width="40">
+    <path d="M550 148V72Q550 20 498 20H72Q20 20 20 72V498Q20 550 72 550H415"/>
+    <path d="M680 400V305Q680 250 625 250H210Q155 250 155 305V725Q155 780 210 780H625Q680 780 680 725V640"/>
+    <path d="M215 393H597"/>
+    <path d="M415 425V695"/>
+  </symbol>
+</svg>
+
+<!-- Preloader -->
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader__logo">
+    <svg class="preloader__mark" viewBox="0 0 700 800" fill="none" stroke-width="40">
+      <path class="draw d1" pathLength="1" d="M550 148V72Q550 20 498 20H72Q20 20 20 72V498Q20 550 72 550H415"/>
+      <path class="draw d2" pathLength="1" d="M680 400V305Q680 250 625 250H210Q155 250 155 305V725Q155 780 210 780H625Q680 780 680 725V640"/>
+      <path class="draw d3" pathLength="1" d="M215 393H597"/>
+      <path class="draw d4" pathLength="1" d="M415 425V695"/>
+    </svg>
+    <div class="preloader__word">
+      <span><i>Green</i></span>
+      <span><i>Train</i></span>
+      <span><i>Center</i></span>
+    </div>
+  </div>
+  <div class="preloader__track"><b></b></div>
+</div>
+
+<a class="skip" href="#register">Перейти к форме записи</a>
+
+<header class="site-header" id="top">
+  <div class="wrap site-header__in">
+    <a class="brand" href="https://greentraincenter.com/" aria-label="Green Train Center — на сайт учебного центра">
+      <svg class="brand__mark" aria-hidden="true"><use href="#gtc-mark"/></svg>
+      <span class="brand__word">Green<br>Train<br>Center</span>
+    </a>
+    <nav class="nav" aria-label="Разделы страницы">
+      <a href="#about">О курсе</a>
+      <a href="#outcomes">Результаты</a>
+      <a href="#program">Программа</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="btn btn--small" href="#register">Записаться</a>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero__shape" aria-hidden="true"></div>
+  <div class="wrap hero__in">
+    <div class="hero__text">
+      <p class="eyebrow h-in" style="--i:0">Курс · Информационная безопасность</p>
+      <h1 class="h-in" style="--i:1">Введение в<br>информационную <em>безопасность</em></h1>
+      <p class="lead h-in" style="--i:2">Киберугрозы, криптография, управление доступом, защита сети и&nbsp;работа SOC — фундамент для тех, кто начинает путь в&nbsp;ИТ и&nbsp;ИБ.</p>
+      <dl class="specs h-in" style="--i:3">
+        <div><dt>Длительность</dt><dd>5 дней</dd></div>
+        <div><dt>Объём</dt><dd>40 ак. часов</dd></div>
+        <div><dt>Программа</dt><dd>11 модулей</dd></div>
+        <div><dt>Уровень</dt><dd>Начальный</dd></div>
+      </dl>
+    </div>
+
+    <!-- FORM -->
+    <div class="card h-in" style="--i:2" id="register">
+      <form id="regForm" novalidate>
+        <h2 class="card__title">Запись на курс</h2>
+        <p class="card__sub">Оставьте контакты — менеджер согласует с&nbsp;вами даты и&nbsp;стоимость.</p>
+
+        <div class="field">
+          <label for="name">Фамилия и имя</label>
+          <input id="name" name="name" type="text" autocomplete="name" required placeholder="Айгуль Сейтова">
+          <p class="err" id="name-err" hidden></p>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="email">Эл. почта</label>
+            <input id="email" name="email" type="email" autocomplete="email" required placeholder="name@company.kz" inputmode="email">
+            <p class="err" id="email-err" hidden></p>
+          </div>
+          <div class="field">
+            <label for="phone">Телефон</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="+7 777 000 00 00" inputmode="tel">
+            <p class="err" id="phone-err" hidden></p>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="company">Компания <span class="opt">необязательно</span></label>
+            <input id="company" name="company" type="text" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="position">Должность <span class="opt">необязательно</span></label>
+            <input id="position" name="position" type="text" autocomplete="organization-title">
+          </div>
+        </div>
+
+        <div class="row row--bottom">
+          <fieldset class="field seg">
+            <legend>Формат обучения</legend>
+            <div class="seg__in">
+              <label><input type="radio" name="format" value="Очно" checked><span>Очно</span></label>
+              <label><input type="radio" name="format" value="Онлайн"><span>Онлайн</span></label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="seats">Слушателей</label>
+            <div class="stepper">
+              <button type="button" data-step="-1" aria-label="Меньше слушателей">−</button>
+              <input id="seats" name="seats" type="number" min="1" max="50" value="1" inputmode="numeric">
+              <button type="button" data-step="1" aria-label="Больше слушателей">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="comment">Комментарий <span class="opt">необязательно</span></label>
+          <textarea id="comment" name="comment" rows="2" placeholder="Удобные даты, вопросы по программе"></textarea>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" id="consent" name="consent" required>
+          <span>Согласен(на) на обработку персональных данных для связи по заявке</span>
+        </label>
+        <p class="err" id="consent-err" hidden></p>
+
+        <button class="btn btn--full" type="submit" id="submitBtn">
+          <span>Отправить заявку</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+        </button>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="done" id="done" hidden tabindex="-1">
+        <svg class="done__mark" viewBox="0 0 700 800" fill="none" stroke-width="40" aria-hidden="true">
+          <path class="draw d1" pathLength="1" d="M550 148V72Q550 20 498 20H72Q20 20 20 72V498Q20 550 72 550H415"/>
+          <path class="draw d2" pathLength="1" d="M680 400V305Q680 250 625 250H210Q155 250 155 305V725Q155 780 210 780H625Q680 780 680 725V640"/>
+          <path class="draw d3" pathLength="1" d="M215 393H597"/>
+          <path class="draw d4" pathLength="1" d="M415 425V695"/>
+        </svg>
+        <h2 class="card__title" id="doneTitle">Заявка отправлена</h2>
+        <p id="doneText">Менеджер Green Train Center свяжется с вами, чтобы согласовать даты и стоимость.</p>
+        <button class="btn btn--ghost" type="button" id="againBtn">Отправить ещё одну заявку</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="trust" aria-label="Об учебном центре">
+  <ul class="wrap trust__in">
+    <li><b>5+</b> лет на рынке образования</li>
+    <li><b>20+</b> направлений обучения</li>
+    <li><b>10 000+</b> обученных специалистов</li>
+    <li><b>Pearson VUE</b> авторизованный центр тестирования</li>
+  </ul>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="wrap split">
+    <h2 class="rv">О курсе</h2>
+    <div class="prose rv">
+      <p class="big">Курс предназначен для начинающих специалистов в&nbsp;области информационных технологий и&nbsp;информационной безопасности, а&nbsp;также для слушателей, желающих получить знания о&nbsp;современных киберугрозах, принципах защиты информации и&nbsp;технологиях обеспечения безопасности корпоративной ИТ-инфраструктуры.</p>
+      <p>В курсе рассматриваются фундаментальные принципы информационной безопасности, современные киберугрозы и&nbsp;методы атак, основы криптографии, технологии аутентификации и&nbsp;управления доступом, методы и&nbsp;протоколы обеспечения сетевой безопасности, а&nbsp;также технологии мониторинга и&nbsp;принципы работы SOC.</p>
+      <aside class="prereq">
+        <h3>Что нужно знать заранее</h3>
+        <p>Начальные знания компьютерных сетей и&nbsp;основных сетевых протоколов, базовое понимание IP-адресации и&nbsp;принципов взаимодействия сетевых устройств.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOMES -->
+<section class="section section--mist" id="outcomes">
+  <div class="wrap split">
+    <h2 class="rv">После курса вы&nbsp;сможете</h2>
+    <ul class="outcomes">
+      <li class="rv">Понимать фундаментальные принципы информационной безопасности и&nbsp;основные категории киберугроз.</li>
+      <li class="rv">Определять распространённые уязвимости информационных систем и&nbsp;методы реализации кибератак.</li>
+      <li class="rv">Объяснять принципы работы основных сетевых протоколов и&nbsp;связанные с&nbsp;ними риски безопасности.</li>
+      <li class="rv">Понимать назначение и&nbsp;принципы работы современных средств сетевой защиты, включая NGFW, NGIPS, WAF и&nbsp;других.</li>
+      <li class="rv">Разбираться в&nbsp;технологиях сетевой сегментации, управления доступом и&nbsp;защиты корпоративной сетевой инфраструктуры.</li>
+      <li class="rv">Понимать основные криптографические механизмы и&nbsp;способы защиты передаваемой информации.</li>
+      <li class="rv">Объяснять принципы защиты операционных систем, конечных устройств и&nbsp;приложений.</li>
+      <li class="rv">Понимать принципы мониторинга событий безопасности, обнаружения угроз и&nbsp;реагирования на&nbsp;инциденты.</li>
+      <li class="rv">Ориентироваться в&nbsp;современных подходах к&nbsp;построению комплексной системы информационной безопасности.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PROGRAM -->
+<section class="section program" id="program">
+  <div class="wrap">
+    <div class="program__head rv">
+      <h2>Программа курса</h2>
+      <p>Одиннадцать модулей — от&nbsp;базовых понятий до&nbsp;устройства SOC и&nbsp;стандартов. Нажмите на&nbsp;модуль, чтобы раскрыть темы.</p>
+    </div>
+    <div class="route" id="route">
+      <span class="route__fill" aria-hidden="true"></span>
+      <ol id="routeList"></ol>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="wrap cta__in rv">
+    <h2>5 дней. 40 часов. Основа для&nbsp;работы в&nbsp;ИБ.</h2>
+    <a class="btn btn--light" href="#register">Записаться на курс</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer" id="contacts">
+  <div class="wrap footer__in">
+    <a class="brand" href="https://greentraincenter.com/" aria-label="Green Train Center">
+      <svg class="brand__mark" aria-hidden="true"><use href="#gtc-mark"/></svg>
+      <span class="brand__word">Green<br>Train<br>Center</span>
+    </a>
+    <address>
+      <a href="tel:+77777158538">+7 777 715 85 38</a>
+      <a href="tel:+996555050090">+996 555 05 00 90</a>
+      <a href="mailto:info@greentraincenter.com">info@greentraincenter.com</a>
+    </address>
+    <p class="footer__note">Учебный центр Green Train Center<br><a href="https://greentraincenter.com/">greentraincenter.com</a></p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
