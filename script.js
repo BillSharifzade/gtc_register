@@ -3,7 +3,7 @@
 // Where applications go: the bot backend in /bot (a Cloudflare Worker), e.g.
 // 'https://gtc-register-bot.<account>.workers.dev/apply'. While it is empty, the form
 // opens the visitor's mail app with the application pre-filled to FORM_EMAIL.
-const FORM_ENDPOINT = '';
+const FORM_ENDPOINT = 'https://gtc-register-bot.sharifzadebilal.workers.dev/apply';
 const FORM_EMAIL = 'info@greentraincenter.com';
 const COURSE = 'Cybersecurity BootCamp (from Zero to Hero)';
 
