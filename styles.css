@@ -92,6 +92,8 @@ h1 {
   margin-top: 18px; letter-spacing: -.005em; hyphens: manual;
 }
 h1 em { font-style: normal; color: var(--green); display: block; }
+.h1-sub { display: block; margin-top: .5em; font: 500 max(.3em, 15px)/1.2 var(--mono); letter-spacing: .06em; color: var(--ink); }
+.h1-sub::before { content: ""; display: inline-block; width: 1.6em; height: 2px; background: var(--green); vertical-align: middle; margin-right: .7em; }
 .lead { margin-top: 26px; max-width: 34em; font-size: clamp(16px, 1.4vw, 18.5px); color: #3d424b; }
 .specs { display: inline-grid; grid-template-columns: repeat(4, auto); gap: 0; margin-top: 38px; border-top: 2px solid var(--ink); }
 .specs div { padding: 14px 18px 0 0; }

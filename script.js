@@ -5,7 +5,7 @@
 // opens the visitor's mail app with the application pre-filled to FORM_EMAIL.
 const FORM_ENDPOINT = '';
 const FORM_EMAIL = 'info@greentraincenter.com';
-const COURSE = 'Введение в информационную безопасность';
+const COURSE = 'Cybersecurity BootCamp (from Zero to Hero)';
 
 const root = document.documentElement;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
