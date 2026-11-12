@@ -1,1 +1,5 @@
 *.docx
+bot/.dev.vars
+bot/node_modules/
+bot/.wrangler/
+*.log

@@ -1,7 +1,7 @@
 /* Green Train Center — course registration page */
 
-// Where applications go. Set FORM_ENDPOINT to a URL that accepts a JSON POST
-// (your CRM, Formspree, a serverless function…). While it is empty, the form
+// Where applications go: the bot backend in /bot (a Cloudflare Worker), e.g.
+// 'https://gtc-register-bot.<account>.workers.dev/apply'. While it is empty, the form
 // opens the visitor's mail app with the application pre-filled to FORM_EMAIL.
 const FORM_ENDPOINT = '';
 const FORM_EMAIL = 'info@greentraincenter.com';
@@ -221,6 +221,8 @@ form.addEventListener('submit', async e => {
   data.course = COURSE;
   delete data.consent;
 
+  if (data.website) { showDone('Заявка отправлена', 'Менеджер Green Train Center свяжется с вами.'); return; } // spam trap
+
   if (!FORM_ENDPOINT) {
     const body = [
       `Курс: ${COURSE}`, `Имя: ${data.name}`, `Почта: ${data.email}`, `Телефон: ${data.phone}`,
@@ -243,7 +245,7 @@ form.addEventListener('submit', async e => {
     if (!res.ok) throw new Error(res.status);
     showDone('Заявка отправлена', 'Менеджер Green Train Center свяжется с вами, чтобы согласовать даты и стоимость.');
   } catch {
-    statusEl.textContent = 'Заявка не отправилась. Проверьте интернет и попробуйте ещё раз или позвоните: +7 777 715 85 38.';
+    statusEl.textContent = 'Заявка не отправилась. Проверьте интернет и попробуйте ещё раз или позвоните: +992 999 60 60 60.';
   } finally {
     submitBtn.disabled = false;
     submitBtn.querySelector('span').textContent = 'Отправить заявку';

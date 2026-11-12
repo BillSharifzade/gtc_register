@@ -1,0 +1,9 @@
+{
+  "name": "gtc-register-bot",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-10-01",
+  "observability": { "enabled": true },
+  // Sites allowed to post the form
+  "vars": { "ALLOWED_ORIGINS": "https://billsharifzade.github.io" },
+  "d1_databases": [{ "binding": "DB", "database_name": "gtc-register" }]
+}
